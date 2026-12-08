@@ -1,0 +1,11 @@
+.git
+.vscode
+nbproject
+out
+output
+test
+config.txt
+user_keys.txt
+user_calendars.txt
+web/react-src/node_modules
+*.md

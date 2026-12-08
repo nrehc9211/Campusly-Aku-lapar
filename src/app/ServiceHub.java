@@ -6,6 +6,7 @@ import ai.PromptGuard;
 import ai.ResumeBuilder;
 import ai.StudyPlanner;
 import ai.TeamFitAssistant;
+import exception.CampuslyException;
 import exception.InvalidInputException;
 import exception.NotFoundException;
 import exception.UnauthorizedException;
@@ -72,6 +73,7 @@ public class ServiceHub {
 
         users = new UserManager();
         users.load();
+        useAdminPasswordSetting();
         posts = new PostManager();
         posts.load();
         teams = new TeamManager(posts, users);
@@ -107,6 +109,26 @@ public class ServiceHub {
         planner = new StudyPlanner(courses, ai, guard);
         teamFit = new TeamFitAssistant(teams, ai, guard);
         reports = new ReportGenerator(users, posts, teams, courses, faq, events);
+    }
+
+    /**
+     * ADMIN_PASSWORD (environment variable or config.txt) replaces the demo admin password,
+     * because the demo one is public on GitHub. Saved to users.txt so it stays after a reload.
+     */
+    private void useAdminPasswordSetting() {
+        String pw = config.get("ADMIN_PASSWORD", "");
+        if (pw.isEmpty()) {
+            return;
+        }
+        try {
+            User admin = users.findById("admin");
+            if (!admin.checkPassword(pw)) {
+                admin.setPassword(pw);
+                users.save();
+            }
+        } catch (CampuslyException e) {
+            System.out.println("Could not set the admin password: " + e.getMessage());
+        }
     }
 
     /**

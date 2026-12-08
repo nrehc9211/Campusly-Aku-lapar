@@ -24,7 +24,7 @@ public class Main {
         String url = "http://localhost:" + port;
         System.out.println("Campusly is running at " + url);
         System.out.println("Data folder: " + new File("data").getAbsolutePath());
-        System.out.println(hub.ai.isConfigured() ? "AI: " + hub.ai.getProvider() + " key found in config.txt"
+        System.out.println(hub.ai.isConfigured() ? "AI: " + hub.ai.getProvider() + " key found (config.txt or environment variable)"
                                                   : "AI: no key in config.txt - AI features use the Java fallback");
         System.out.println("Use the website, or the text menu below. Press Ctrl+C to stop.");
         try {

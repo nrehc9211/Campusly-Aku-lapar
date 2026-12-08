@@ -22,8 +22,14 @@ public class Config {
         }
     }
 
-    /** Returns the value for the key, or defaultValue if missing or empty. */
+    /** Returns the value for the key, or defaultValue if missing or empty.
+     *  An environment variable with the same name wins over config.txt (used when deployed online,
+     *  e.g. API_KEY set in Railway's Variables, so the key is never in a file). */
     public String get(String key, String defaultValue) {
+        String env = System.getenv(key);
+        if (env != null && !env.trim().isEmpty()) {
+            return env.trim();
+        }
         for (int i = 0; i < count; i++) {
             if (keys[i].equals(key) && !values[i].isEmpty()) {
                 return values[i];

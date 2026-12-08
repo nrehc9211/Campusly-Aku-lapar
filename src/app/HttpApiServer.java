@@ -78,9 +78,10 @@ public class HttpApiServer {
         return null;
     }
 
-    /** Starts the web server on this computer. */
+    /** Starts the web server. HOST=127.0.0.1 (default) = this computer only; HOST=0.0.0.0 when deployed online. */
     public void start(int port) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        String host = hub.config.get("HOST", "127.0.0.1");
+        HttpServer server = HttpServer.create(new InetSocketAddress(host, port), 0);
         server.createContext("/api/", this::handleApi);
         server.createContext("/uploads/", ex -> serveFile(ex, new File("uploads"), ex.getRequestURI().getPath().substring("/uploads/".length())));
         server.createContext("/", ex -> {
