@@ -1,0 +1,28 @@
+# Campusly settings. Copy this file to config.txt and put your own key there.
+# NEVER upload config.txt to GitHub (it is in .gitignore).
+
+# Which AI to use: ilmu (default), openai (any OpenAI-compatible service), claude or gemini
+AI_PROVIDER=ilmu
+
+# Your API key from console.ilmu.ai (starts with sk-). Leave the placeholder to run without AI.
+API_KEY=PUT_YOUR_KEY_HERE
+
+# Keys that users enter on the website are added here by Java, one line each: USER_KEY_U0001=sk-...
+
+# Model. ilmu-mini-v3.3 is the cheapest; if your ILMU plan only covers coding models use ilmu-glm-5.3-flash
+AI_MODEL=ilmu-mini-v3.3
+
+# Only needed for AI_PROVIDER=openai (ILMU's address is built in)
+AI_BASE_URL=
+
+# AI requests per user per day. 0 = no limit (team decision)
+AI_DAILY_LIMIT=0
+
+# 1 or missing = the login page shows "Log in as Admin (demo)", on this computer only. 0 = off
+DEMO_ADMIN=1
+
+# Port of the local web server (open http://localhost:8080)
+PORT=8080
+
+# Optional bonus: Spectrum (Moodle) web service token. Not used yet.
+SPECTRUM_TOKEN=

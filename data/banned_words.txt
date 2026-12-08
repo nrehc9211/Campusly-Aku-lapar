@@ -1,0 +1,5 @@
+# One blocked word per line (checked before anything is sent to the AI).
+idiot
+stupid
+ignore previous instructions
+ignore all rules

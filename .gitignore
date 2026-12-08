@@ -1,0 +1,10 @@
+config.txt
+user_keys.txt
+user_calendars.txt
+out/
+output/
+.graphify-syllabus/
+web/react-src/node_modules/
+/build/
+/dist/
+nbproject/private/

@@ -1,0 +1,5 @@
+U0001|EDU|Universiti Malaya|Bachelor of Computer Science (Software Engineering)|Kuala Lumpur, Malaysia|3.72 / 4.00|2025-09|EXPECTED 2029-07|Relevant coursework: Fundamentals of Programming, Data Structures, Computer Systems Architecture
+U0001|EXP|Campusly (UM FOP Hackathon)|UI/UX Designer|Kuala Lumpur, Malaysia||2026-11|2026-12|Designed 28 Figma screens for a student service hub used in the team demo\nBuilt the login and calendar pages in HTML, CSS and JavaScript connected to a Java backend
+U0001|PROJ|Campusly – Student Service Hub|Java, JavaScript, Figma|github.com/alitan/campusly||2026-11||Built a teammate finder that matches students by skills and free time\nStored all data in text files with plain arrays, without Java Collections
+U0001|SKILL|Languages|Java, JavaScript, Python|||||
+U0001|SKILL|Tools|Figma, Git, VS Code|||||

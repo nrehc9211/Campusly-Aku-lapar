@@ -1,0 +1,6 @@
+E0001|Campus Code Challenge 2026|2026-12-19|FSKTM|Sample event: teams of 3–4 build a campus solution in 24 hours.||VERIFIED|admin
+E0002|Student Venture Cup|2026-12-15|UM Entrepreneurship Centre|Sample event: pitch a student business idea to judges.||VERIFIED|admin
+E0003|University Robotics Sprint|2027-01-09|Faculty of Engineering|Sample event: build a small autonomous robot.||UNVERIFIED|U0006
+E0004|Campus Design Jam|2026-12-05|Design Society|Sample event: one-day UI/UX design challenge.||UNVERIFIED|U0003
+E0005|Campus AI Challenge 2026|2026-12-12|AI Student Club|Sample event: build an AI-powered campus solution.||UNVERIFIED|U0004
+E0006|WIX1002 FOP Hackathon submission|2026-12-10|UM FCSIT, YTL AI Labs, Z.AI|Submit by 11:00 pm on 10 December 2026 to the hackathon portal and Spectrum.|https://hackathon.ilmu.ai/competitions/3|VERIFIED|admin

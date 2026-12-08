@@ -1,0 +1,82 @@
+/* Log in / Create account – v3 galaxy */
+.auth { position: fixed; inset: 0; overflow: hidden; background: #05060f; }
+.auth-bg { position: absolute; inset: 0; z-index: 0; }
+
+.auth-form-side {
+  position: absolute; z-index: 1; top: 0; bottom: 0; right: 0;
+  left: calc(40px + min(620px, 44vw));
+  display: grid; place-items: center; padding: 40px; overflow-y: auto;
+}
+.auth-panel { width: 100%; max-width: 440px; box-sizing: border-box; padding: 34px 34px 30px; border-radius: 26px;
+  background: rgba(10, 12, 32, 0.6); box-shadow: 0 40px 120px -40px rgba(93, 95, 239, 0.55); }
+.auth:not(.is-open) .auth-panel { pointer-events: none; }
+
+.a-head { display: grid; gap: 14px; margin-bottom: 26px; justify-items: start; }
+.a-head h1 { margin: 0; font: 800 40px/1.08 Inter, sans-serif; letter-spacing: -0.035em; color: #fff; }
+.a-head p { margin: 0; color: var(--sp-muted); font-size: 15.5px; line-height: 1.55; }
+.a-fields { display: grid; gap: 16px; margin-bottom: 24px; }
+.a-field { display: grid; gap: 8px; font-size: 13.5px; font-weight: 600; color: #e3e5ff; }
+.a-input-row { display: flex; gap: 10px; }
+.a-field input {
+  flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 12px;
+  font: 400 15px Inter, sans-serif; color: #fff; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12); transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.a-field input::placeholder { color: #6e7398; }
+.a-field input:focus { outline: none; border-color: #8486ff; background: rgba(132, 134, 255, 0.08); box-shadow: 0 0 0 4px rgba(132, 134, 255, 0.18); }
+.a-field input.mono-input { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.4em; }
+.a-field.bad input { border-color: var(--sp-red); box-shadow: 0 0 0 4px rgba(255, 122, 135, 0.14); }
+.a-field .send { height: 48px; flex: none; }
+.a-help { color: var(--sp-dim); font-size: 12.5px; line-height: 1.45; }
+.a-info { overflow: hidden; display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: rgba(132, 134, 255, 0.12); border: 1px solid rgba(132, 134, 255, 0.3); color: #d9daff; font-size: 13.5px; line-height: 1.45; }
+.a-info .mono { color: #a5a6ff; }
+.a-actions { display: grid; gap: 12px; }
+.a-error { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: rgba(255, 92, 110, 0.1); border: 1px solid rgba(255, 122, 135, 0.35); color: #ffb3bb; font-size: 14px; line-height: 1.45; }
+.a-error svg { flex: none; margin-top: 1px; color: var(--sp-red); }
+.a-error .etype { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 6px; background: rgba(255, 122, 135, 0.18); color: #ffd0d5; font: 600 11px/18px 'JetBrains Mono', monospace; }
+
+/* hero / curtain card */
+.auth-hero { position: absolute; z-index: 3; overflow: visible; }
+/* the card follows the moving frame by CSS alone */
+.auth-hero { will-change: left, top, width, height; }
+.auth-hero .flip-card { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.auth-hero .flip-card__rotor, .auth-hero .flip-card__face { border-radius: inherit; }
+.auth-hero .flip-card__shadow { animation: shadowin 0.9s ease-out; }
+@keyframes shadowin { from { opacity: 0; } }
+.hero-front, .hero-back { position: absolute; inset: 0; }
+.hero-front { background: radial-gradient(120% 90% at 30% 20%, #3b2f9e 0%, #1c1650 45%, #0b0a24 100%); }
+.hero-scene { position: absolute; left: 50%; top: 50%; width: var(--scene-w, 100vw); height: var(--scene-h, 100vh); transform: translate(-50%, -50%) scale(var(--scene-scale, 1)); transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.hero-scene canvas { width: 100%; height: 100%; display: block; }
+.wordmark { position: absolute; left: 32px; top: 28px; font: 800 32px/1 Inter, sans-serif; letter-spacing: -0.04em; color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25); }
+/* the thin trigger zone at the right edge: a soft glowing strip so people see where to go */
+.edge-zone { position: absolute; z-index: 4; top: 0; right: 0; bottom: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(132, 134, 255, 0.22)); border-right: 2px solid rgba(165, 166, 255, 0.55);
+  transition: filter 0.4s; animation: edgeglow 2.2s ease-in-out infinite; }
+@keyframes edgeglow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.hero-hint { position: absolute; right: 180px; top: 50%; transform: translateY(-50%); color: rgba(255, 255, 255, 0.7); font-size: 12px; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translate(0, -50%); } 50% { transform: translate(8px, -50%); } }
+.hero-back { box-sizing: border-box; padding: 120px 48px 48px; display: flex; flex-direction: column; background: radial-gradient(90% 60% at 10% 0%, rgba(255, 255, 255, 0.12), transparent 60%), #24243e; }
+.hero-back h2 { margin: 0; font: 800 36px/1.2 Inter, sans-serif; letter-spacing: -0.02em; max-width: 500px; }
+.hero-back p { margin: auto 0; color: rgba(255, 255, 255, 0.75); font-size: 18px; line-height: 1.55; max-width: 480px; }
+.hero-back .mono { color: rgba(255, 255, 255, 0.6); }
+
+.back-pill {
+  position: absolute; z-index: 5; left: 40px; bottom: 40px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.6); cursor: pointer;
+  background: rgba(255, 255, 255, 0.85); color: #1e2235; font: 600 14px Inter, sans-serif;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease-out, background 0.2s;
+}
+.back-pill:hover { transform: translateY(-2px); background: #fff; }
+
+@media (max-width: 860px) {
+  .auth-form-side { left: 0; top: 40vh; padding: 20px 20px 96px; align-items: start; }
+  .back-pill { left: 20px; bottom: 20px; }
+  .hero-hint { display: none; }
+}
+
+/* opening the curtain: the hint and the glowing edge fade away instead of vanishing */
+.hero-hint { white-space: nowrap; transition: opacity 0.25s; }
+.auth.is-open .hero-hint { opacity: 0; }
+.auth.is-open .edge-zone { filter: opacity(0); }
+@media (prefers-reduced-motion: reduce) { .hero-scene { transition: none; } }

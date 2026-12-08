@@ -1,0 +1,3 @@
+U0001|WIX1002|Fundamentals of Programming|12|13
+U0001|WIA1002|Data Structures|9|13
+U0001|WIX2001|Thinking and Communication Skills|10|13

@@ -1,0 +1,12 @@
+.cosmic { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 24px; border: 0; border-radius: 999px; overflow: hidden; cursor: pointer; white-space: nowrap;
+  font: 700 15px/1 Inter, system-ui, sans-serif; color: #fff; background: #0b0b24; box-shadow: 0 0 24px -6px rgba(132, 134, 255, .8); transition: transform .2s, box-shadow .3s; }
+.cosmic::before { content: ''; position: absolute; z-index: -2; left: 50%; top: 50%; width: 140%; aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(#5d5fef, #a5c8ff, #12102f 35%, #f0abfc, #5d5fef 70%, #12102f, #5d5fef); animation: cosmic-spin 5s linear infinite; }
+.cosmic::after { content: ''; position: absolute; z-index: -1; inset: 1.5px; border-radius: inherit; background: radial-gradient(120% 140% at 50% 120%, #2b2a78 0%, #0c0b28 60%, #07071a 100%); transition: background .3s; }
+.cosmic > span { display: inline-flex; align-items: center; gap: 8px; }
+.cosmic:hover { transform: translateY(-2px); box-shadow: 0 0 34px -2px rgba(160, 170, 255, .9); }
+.cosmic:hover::before { animation-duration: 1.6s; }
+.cosmic:active { transform: scale(.97); }
+.cosmic-lg { height: 52px; padding: 0 28px; font-size: 16px; } .cosmic-sm { height: 40px; padding: 0 18px; font-size: 14px; }
+.cosmic.block { width: 100%; }
+.cosmic:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+@keyframes cosmic-spin { to { transform: rotate(360deg); } }

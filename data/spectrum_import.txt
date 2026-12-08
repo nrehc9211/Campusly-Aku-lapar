@@ -1,0 +1,9 @@
+# Paste your Spectrum timetable and deadlines here, one per line.
+# Class:      code|course name|type|day|start|end|location|ONLINE/OFFLINE
+#             type: Lecture, Tutorial, Lab or Other   day: MON TUE WED THU FRI SAT SUN
+# Assignment: code|course name|assignment title|due date (YYYY-MM-DD)
+# Lines starting with # are ignored.
+WIX1002|Fundamentals of Programming|Lecture|MON|10:00|12:00|DK1, FSKTM|OFFLINE
+WIX1002|Fundamentals of Programming|Lab test 2|2026-11-30
+WIA1003|Computer Systems Architecture|Tutorial|THU|15:00|16:00||ONLINE
+WIA1003|Computer Systems Architecture|Tutorial 6|2026-12-03

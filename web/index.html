@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campusly – Student Service Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="app.css" id="app-css">
+</head>
+<body>
+  <!--
+    Campusly frontend. This page only shows data and sends what the user types to the
+    Java backend (fetch "/api/..."). Every rule, search, calculation and file save happens in Java.
+    Public pages (Welcome, Log in, Create account): React bundle dist/campusly-react.js (loaded by app.js).
+    After log in: galaxy.js draws the space background and the hub portals; app.js holds the pages.
+  -->
+  <div id="app-bg" aria-hidden="true"></div>   <!-- Welcome-style starfield behind the logged-in pages (React Galaxy) -->
+  <div id="hub-disc" aria-hidden="true"></div> <!-- Welcome-style galaxy behind the hub (dist/hub-disc.js) -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="app"></div>
+  <div id="fab-root"></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root"></div>
+  <script src="galaxy.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+A0105|U0001|WIX1002|FOP Hackathon project (Campusly)|2026-12-10|NOT_DONE
+A0106|U0001|WIX1002|FOP Hackathon: submit to Spectrum too|2026-12-10|NOT_DONE
+A0107|U0001|WIX1003|CSO project|2026-12-14|NOT_DONE
+A0108|U0001|WIA1002|Data structures group presentation|2026-12-18|NOT_DONE

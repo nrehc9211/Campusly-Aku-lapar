@@ -1,0 +1,4 @@
+R0001|P0001|U0001|I can design the screens and build the React frontend.|ACCEPTED|2026-11-21
+R0002|P0001|U0008|I can help with user research and the prototype frontend.|PENDING|2026-11-24
+R0003|P0002|U0005|I enjoy market research and spreadsheets.|ACCEPTED|2026-11-22
+R0004|P0003|U0007|I can CAD and 3D-print the robot parts.|ACCEPTED|2026-11-23
